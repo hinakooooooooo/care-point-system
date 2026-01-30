@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社会的評価管理システム</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="frame">
+    <section id="intro" class="panel intro" aria-labelledby="intro-title">
+      <div class="text-block">
+        <p class="eyebrow">機密文書 / システム通知</p>
+        <h1 id="intro-title">社会的頑張りポイント算定システム</h1>
+        <p class="lede">他者による評価が、あなたの移動・居住を決定します。指示に従い行動を申告してください。</p>
+        <button id="start" class="primary">開始する</button>
+      </div>
+      <div class="watcher" aria-hidden="true">
+        <div class="watcher-eye"></div>
+        <div class="watcher-eye"></div>
+        <div class="watcher-mouth"></div>
+      </div>
+    </section>
+
+    <section id="quiz" class="panel hidden" aria-labelledby="quiz-title" aria-live="polite">
+      <div class="panel-head">
+        <div>
+          <p class="section-tag">申告手続き</p>
+          <h2 id="quiz-title">回答してください</h2>
+          <p class="hint" id="progress">Q1 / 10</p>
+        </div>
+        <div class="score-mini">
+          <p class="label">初期スコア</p>
+          <p class="score" id="baseScore">30 pt</p>
+        </div>
+      </div>
+      <div class="question-card">
+        <p id="questionText" class="question-text">—</p>
+        <div class="choices">
+          <button class="choice" data-answer="yes">はい</button>
+          <button class="choice" data-answer="no">いいえ</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="result" class="panel hidden" aria-labelledby="result-title" aria-live="polite">
+      <p class="section-tag">算定結果</p>
+      <h2 id="result-title">移動・居住制限</h2>
+      <div class="result-grid">
+        <div>
+          <p class="label">最終スコア</p>
+          <p class="score" id="finalScore">—</p>
+        </div>
+        <div>
+          <p class="label">適用制限</p>
+          <ul id="restrictions" class="restrictions">
+            <li>未算定</li>
+          </ul>
+        </div>
+      </div>
+      <div id="alertBox" class="alert hidden" aria-live="assertive"></div>
+      <p class="question popup" id="finalQuestion"></p>
+      <button id="restart" class="ghost">やり直す</button>
+    </section>
+  </main>
+
+  <div id="finalOverlay" class="overlay hidden" role="alertdialog" aria-live="assertive">
+    <div class="overlay-content">
+      <p>本当に他者からの頑張りだけが、自分の存在意義を決めるものなのでしょうか？</p>
+      <button id="closeOverlay" class="ghost">閉じる</button>
+    </div>
+  </div>
+
+  <div id="blackout" class="blackout hidden" aria-hidden="true">
+    <div class="glitch">signal lost / system fault</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
